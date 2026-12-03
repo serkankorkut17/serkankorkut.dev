@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/site";
@@ -30,9 +31,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-12 pb-12 sm:grid-cols-[1.6fr_1fr_1fr]">
           <div>
             <div className="mb-4 flex items-center gap-2.5">
-              <span className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-term-accent text-[13px] font-bold text-black">
-                S
-              </span>
+              <Image src="/favicon.svg" alt="" width={28} height={28} className="shrink-0" />
               <span className="text-[15px] font-semibold text-term-fg">
                 serkankorkut<span className="font-normal text-term-fg-faint">.dev</span>
               </span>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ComponentProps } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Menu, Moon, Search, Sun, X } from "lucide-react";
@@ -15,9 +16,7 @@ const iconBtn =
 function Brand(props: Omit<ComponentProps<typeof Link>, "href">) {
   return (
     <Link {...props} href="/" className="flex items-center gap-2.5 text-term-fg no-underline">
-      <span className="flex h-6 w-6 items-center justify-center rounded-[5px] bg-term-accent text-[13px] font-bold text-black">
-        S
-      </span>
+      <Image src="/favicon.svg" alt="" width={28} height={28} className="shrink-0" />
       <span className="text-[14px] font-semibold tracking-[-0.01em]">
         serkankorkut<span className="font-normal text-term-fg-faint">.dev</span>
       </span>
