@@ -80,6 +80,17 @@ export default async function ProjectDetailPage({
           {project.description[locale]}
         </p>
 
+        {project.technicalDetails && (
+          <section className="mt-10 max-w-[720px]">
+            <h2 className="m-0 mb-4 text-[20px] font-semibold tracking-[-0.01em] text-term-fg">
+              {project.technicalDetails.title[locale]}
+            </h2>
+            <p className="m-0 text-[16px] leading-[1.75] text-term-fg-muted">
+              {project.technicalDetails.description[locale]}
+            </p>
+          </section>
+        )}
+
         <ProjectNav prev={prev} next={next} />
       </div>
     </main>

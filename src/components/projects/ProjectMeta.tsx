@@ -22,20 +22,24 @@ export default function ProjectMeta({ project }: ProjectMetaProps) {
         ))}
       </div>
 
-      <div className="flex flex-wrap items-center gap-3">
-        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className={btnPrimary}>
-          <Code2 className="size-4" aria-hidden="true" />
-          {t("viewSource")}
-        </a>
-        {project.liveUrl ? (
-          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
-            {t("liveDemo")}
-            <ArrowUpRight className="size-4" aria-hidden="true" />
-          </a>
-        ) : (
-          <span className="text-[13px] text-term-fg-faint">{t("noLive")}</span>
-        )}
-      </div>
+      {(project.githubUrl || project.liveUrl) && (
+        <div className="flex flex-wrap items-center gap-3">
+          {project.githubUrl && (
+            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className={btnPrimary}>
+              <Code2 className="size-4" aria-hidden="true" />
+              {t("viewSource")}
+            </a>
+          )}
+          {project.liveUrl ? (
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
+              {t("liveDemo")}
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
+          ) : (
+            <span className="text-[13px] text-term-fg-faint">{t("noLive")}</span>
+          )}
+        </div>
+      )}
     </div>
   );
 }

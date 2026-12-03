@@ -22,10 +22,20 @@
     "tag": "Backend engineer · İstanbul",
     "title": "Backend engineer",
     "accent": "in payments.",
-    "sub": "I'm a backend engineer at MapaGlobal, working on the services that connect banks and payment institutions to FAST, BKM, EFT and SWIFT — shipping new features, chasing down integration issues and keeping it all running.",
+    "sub": "At MapaGlobal, I build payment integrations for banks and payment institutions using Java and Spring Boot.",
     "cta1": "View projects",
     "cta2": "Get in touch",
+    "cvTitle": "Résumé",
+    "viewCv": "View résumé (PDF)",
     "stackLabel": "Day to day"
+  },
+  "PaymentExperience": {
+    "tag": "Experience",
+    "title": "What I do in payment integrations",
+    "focus": "I work primarily on integrations for FAST and BKM’s Siper and Kolay Adresleme services.",
+    "development": "I implement new requirements in Java and Spring Boot services.",
+    "messageFlows": "I trace how messages move through integrations.",
+    "troubleshooting": "I diagnose and resolve integration issues."
   },
   "About": {
     "tag": "Stack",
@@ -47,7 +57,7 @@
   "Projects": {
     "tag": "Projects",
     "title": "Selected work",
-    "sub": "Backend services, a few full-stack apps and university coursework, built between 2022 and 2024.",
+    "sub": "Selected backend services, full-stack applications and university projects.",
     "col1": "#",
     "col2": "Year",
     "col3": "Project",
@@ -87,7 +97,7 @@
     "faq": {
       "q1": {
         "q": "What do you work on at MapaGlobal?",
-        "a": "Payment-integration services that connect banks and licensed e-money / payment institutions to FAST, BKM, EFT and SWIFT. Day to day that means building features as new requirements come in, digging into message-level integration issues and supporting the institutions that use the services."
+        "a": "Our team builds integrations for FAST, EFT and BKM’s Kolay Adresleme, Güvenli Ödeme, Siper and Ödeme İste services. My main focus is FAST, Siper and Kolay Adresleme."
       },
       "q2": {
         "q": "Which technologies do you use?",

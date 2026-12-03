@@ -34,6 +34,13 @@
             "en": "Async APIs, scripting, data tooling",
             "tr": "Async API'ler, scripting, veri araçları"
           }
+        },
+        {
+          "name": "GraphQL, REST & gRPC",
+          "note": {
+            "en": "API contracts, schemas and service interfaces",
+            "tr": "API sözleşmeleri, şemalar ve servis arayüzleri"
+          }
         }
       ]
     },
@@ -93,13 +100,6 @@
           "note": {
             "en": "Default for anything JavaScript",
             "tr": "JavaScript yazdığım her yerde"
-          }
-        },
-        {
-          "name": "GraphQL & REST",
-          "note": {
-            "en": "API contracts, schema design",
-            "tr": "API kontratları, şema tasarımı"
           }
         }
       ]

@@ -1,6 +1,43 @@
 {
   "projects": [
     {
+      "slug": "pixelnade",
+      "n": "11",
+      "year": "2026",
+      "featured": true,
+      "title": {
+        "en": "Pixelnade",
+        "tr": "Pixelnade"
+      },
+      "kind": {
+        "en": "Backend · Prototype",
+        "tr": "Backend · Prototip"
+      },
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "MongoDB",
+        "Cloudinary"
+      ],
+      "githubUrl": null,
+      "liveUrl": null,
+      "description": {
+        "en": "Pixelnade is an unfinished prototype of a Counter-Strike 2 lineup guide. I built the backend in Java and Spring Boot. Its REST API provides search, filtering and pagination for the mobile app. Cloudinary handles image and video uploads.",
+        "tr": "Pixelnade, Counter-Strike 2 için geliştirdiğim bir dizilim rehberi prototipi. Proje henüz tamamlanmadı. Java ve Spring Boot ile yazdığım REST API, mobil uygulamaya arama, filtreleme ve sayfalama sunuyor. Görsel ve video yüklemeleri için Cloudinary kullanıyorum."
+      },
+      "technicalDetails": {
+        "title": {
+          "en": "From draft to published lineup",
+          "tr": "Taslak dizilimden yayına"
+        },
+        "description": {
+          "en": "Editors can save incomplete lineups as drafts in MongoDB from the admin panel. When an editor publishes a draft, the Spring Boot service checks the description, throw steps, required images and map coordinates. The REST API used by the mobile app returns only published lineups from published maps, so editors can keep working on drafts while players see completed guides.",
+          "tr": "Editörler, eksikleri olan dizilimleri yönetim panelinden MongoDB’ye taslak olarak kaydedebiliyor. Editör bir taslağı yayımladığında Spring Boot servisi açıklamayı, atış adımlarını, zorunlu görselleri ve harita koordinatlarını kontrol ediyor. Mobil uygulamanın kullandığı REST API yalnızca yayımlanmış haritalardaki yayımlanmış dizilimleri döndürüyor. Böylece editörler taslaklar üzerinde çalışırken oyuncular tamamlanmış rehberleri görüyor."
+        }
+      },
+      "images": []
+    },
+    {
       "slug": "fastapi-graphql",
       "n": "01",
       "year": "2024",
@@ -112,7 +149,7 @@
       "slug": "leave-master-frontend",
       "n": "04",
       "year": "2024",
-      "featured": true,
+      "featured": false,
       "title": {
         "en": "Leave Master — React Frontend",
         "tr": "Leave Master — React Arayüzü"

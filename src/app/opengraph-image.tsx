@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 
-export const alt = "Serkan Korkut — Backend Engineer";
+export const alt = "Serkan Korkut, backend engineer in payments";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -60,12 +60,12 @@ export default function Image() {
             {SITE_NAME}
           </div>
           <div style={{ display: "flex", fontSize: 40, color: ACCENT }}>
-            {SITE_TAGLINE}
+            {SITE_TAGLINE} in Payments
           </div>
         </div>
 
         <div style={{ display: "flex", fontSize: 26, color: MUTED }}>
-          spring boot · mssql · oracle · nodejs · .net —{" "}
+          java · spring boot · fast · siper —{" "}
           <span style={{ color: FG, marginLeft: 8 }}>serkankorkut.dev</span>
         </div>
       </div>

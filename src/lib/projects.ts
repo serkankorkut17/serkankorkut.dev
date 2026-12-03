@@ -15,9 +15,13 @@ export interface Project {
   title: Localized;
   kind: Localized;
   stack: string[];
-  githubUrl: string;
+  githubUrl: string | null;
   liveUrl: string | null;
   description: Localized;
+  technicalDetails?: {
+    title: Localized;
+    description: Localized;
+  };
   images: string[];
 }
 

@@ -1,23 +1,25 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import ppImage from "@/images/pp.jpeg";
+import { CV_URL, LINKEDIN_URL } from "@/lib/site";
 import { Eyebrow } from "./SectionHeading";
 import { btnPrimary, btnSecondary } from "@/lib/styles";
 
 type Value = string | string[];
 
+const DAILY_STACK = ["Java", "Spring Boot", "MSSQL", "Oracle"];
+const PROFILE_LINK = "inline-flex items-center gap-1 rounded-sm text-sm text-term-fg underline decoration-term-border underline-offset-4 hover:text-term-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-term-accent";
+
 const PROFILE: [key: string, value: Value][] = [
   ["name", "Serkan Korkut"],
   ["role", "Backend Engineer"],
   ["company", "MapaGlobal"],
-  ["rails", ["FAST", "BKM", "EFT", "SWIFT"]],
-  ["stack", ["Spring Boot", "MSSQL", "Oracle"]],
+  ["focus", ["FAST", "Siper", "Kolay Adresleme"]],
+  ["stack", DAILY_STACK],
   ["education", "Marmara University, CE '25"],
 ];
-
-const DAILY_STACK = ["Java", "Spring Boot", "MSSQL", "Oracle", "Node.js", ".NET"];
 
 function Str({ children }: { children: string }) {
   return <span className="text-term-syntax-str">&quot;{children}&quot;</span>;
@@ -69,7 +71,23 @@ export default function Hero() {
             </Link>
           </div>
 
-          <div className="mt-16 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-term-border pt-6 font-mono text-[12px] text-term-fg-muted">
+          <section id="cv" aria-labelledby="cv-heading" className="mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-2">
+            <h2 id="cv-heading" className="m-0 text-sm font-medium text-term-fg-muted">
+              {t("cvTitle")}
+            </h2>
+            {CV_URL && (
+              <a href={CV_URL} target="_blank" rel="noopener noreferrer" className={PROFILE_LINK}>
+                {t("viewCv")}
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </a>
+            )}
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={PROFILE_LINK}>
+              LinkedIn
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </a>
+          </section>
+
+          <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-term-border pt-6 font-mono text-[12px] text-term-fg-muted">
             <span className="text-term-fg-faint">{t("stackLabel")}</span>
             {DAILY_STACK.map((s) => (
               <span key={s}>{s}</span>

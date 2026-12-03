@@ -20,12 +20,22 @@
   },
   "Hero": {
     "tag": "Backend mühendisi · İstanbul",
-    "title": "Backend mühendisi,",
-    "accent": "ödeme sistemleri.",
-    "sub": "MapaGlobal'da backend mühendisiyim. Banka ve ödeme kuruluşlarını FAST, BKM, EFT ve SWIFT'e bağlayan servisler üzerinde çalışıyorum: yeni özellikler geliştiriyor, entegrasyon sorunlarının peşine düşüyor ve sistemin sorunsuz çalışmasını sağlıyorum.",
+    "title": "Ödeme sistemlerinde",
+    "accent": "backend geliştirici.",
+    "sub": "MapaGlobal’da Java ve Spring Boot ile banka ve ödeme kuruluşları için ödeme entegrasyonları geliştiriyorum.",
     "cta1": "Projeleri gör",
     "cta2": "İletişime geç",
+    "cvTitle": "Özgeçmiş",
+    "viewCv": "CV’yi görüntüle (PDF)",
     "stackLabel": "Günlük"
+  },
+  "PaymentExperience": {
+    "tag": "Deneyim",
+    "title": "Ödeme entegrasyonlarında ne yapıyorum?",
+    "focus": "Ağırlıklı olarak FAST ile BKM’nin Siper ve Kolay Adresleme servislerinin entegrasyonlarında çalışıyorum.",
+    "development": "Yeni gereksinimleri Java ve Spring Boot servislerine uyguluyorum.",
+    "messageFlows": "Entegrasyonlarda mesaj akışını inceliyorum.",
+    "troubleshooting": "Entegrasyon sorunlarının kaynağını tespit edip çözüyorum."
   },
   "About": {
     "tag": "Teknolojiler",
@@ -47,7 +57,7 @@
   "Projects": {
     "tag": "Projeler",
     "title": "Projeler",
-    "sub": "2022–2024 arasında geliştirdiğim backend servisleri, birkaç full-stack uygulama ve üniversite projeleri.",
+    "sub": "Backend servisleri, full-stack uygulamalar ve üniversite projelerinden seçtiklerim.",
     "col1": "#",
     "col2": "Yıl",
     "col3": "Proje",
@@ -87,7 +97,7 @@
     "faq": {
       "q1": {
         "q": "MapaGlobal'da ne üzerinde çalışıyorsun?",
-        "a": "Banka ve lisanslı elektronik para / ödeme kuruluşlarını FAST, BKM, EFT ve SWIFT'e bağlayan ödeme entegrasyonu servisleri. Günlük işim; yeni gereksinimlere göre özellik geliştirmek, mesaj seviyesindeki entegrasyon sorunlarını incelemek ve servisleri kullanan kuruluşlara destek vermek."
+        "a": "Ekibimiz FAST ve EFT’nin yanı sıra BKM’nin Kolay Adresleme, Güvenli Ödeme, Siper ve Ödeme İste servisleri için entegrasyonlar geliştiriyor. Ben ağırlıklı olarak FAST, Siper ve Kolay Adresleme üzerinde çalışıyorum."
       },
       "q2": {
         "q": "Hangi teknolojileri kullanıyorsun?",

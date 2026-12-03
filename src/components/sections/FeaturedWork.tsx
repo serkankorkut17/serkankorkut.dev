@@ -38,15 +38,17 @@ export default function FeaturedWork() {
                 "group flex flex-col overflow-hidden text-term-fg no-underline transition-colors hover:border-term-fg-muted motion-reduce:transition-none"
               )}
             >
-              <div className="relative aspect-video w-full overflow-hidden border-b border-term-border bg-term-bg-inset">
-                <Image
-                  src={p.images[0]}
-                  alt={p.title[locale]}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
-                />
-              </div>
+              {p.images[0] && (
+                <div className="relative aspect-video w-full overflow-hidden border-b border-term-border bg-term-bg-inset">
+                  <Image
+                    src={p.images[0]}
+                    alt={p.title[locale]}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+                  />
+                </div>
+              )}
               <div className="flex flex-1 flex-col gap-3 p-6">
                 <div className="font-mono text-[11px] text-term-fg-faint">
                   {p.year} · {p.kind[locale]}
@@ -60,6 +62,11 @@ export default function FeaturedWork() {
                     aria-hidden="true"
                   />
                 </div>
+                {!p.images[0] && (
+                  <p className="m-0 line-clamp-5 text-[14px] leading-relaxed text-term-fg-muted">
+                    {p.description[locale]}
+                  </p>
+                )}
                 <div className="mt-auto pt-2 font-mono text-[12px] text-term-fg-muted">
                   {p.stack.join(" · ")}
                 </div>
