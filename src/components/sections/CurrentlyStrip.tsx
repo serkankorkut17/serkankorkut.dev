@@ -1,38 +1,51 @@
 "use client";
-/* eslint-disable @typescript-eslint/no-explicit-any */
 
-import React from 'react';
-import { useTranslations, useLocale } from 'next-intl';
-import currentlyData from '@/data/CurrentlyData.json';
+import { useTranslations, useLocale } from "next-intl";
+import currentlyData from "@/data/CurrentlyData.json";
+import SectionHeading from "./SectionHeading";
+import { card, sectionPad } from "@/lib/styles";
+import { cn } from "@/lib/utils";
+
+type Locale = "en" | "tr";
 
 export default function CurrentlyStrip() {
-  const t = useTranslations('CurrentlyStrip');
-  const locale = useLocale() as 'en' | 'tr';
+  const t = useTranslations("CurrentlyStrip");
+  const locale = useLocale() as Locale;
+
+  const updated = new Intl.DateTimeFormat(locale === "tr" ? "tr-TR" : "en-US", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(currentlyData.updated));
 
   return (
-    <section className="bg-term-bg-inset text-term-fg font-mono py-24 px-8 border-b border-term-border w-full overflow-hidden">
-      <div className="max-w-[1280px] mx-auto">
-        <div className="flex flex-col md:flex-row md:justify-between md:items-end mb-8 gap-6">
-          <div>
-            <div className="text-[11px] text-term-accent tracking-[0.18em] mb-3">{t('tag')}</div>
-            <h2 className="font-display text-[40px] md:text-[48px] font-[800] tracking-[-0.03em] m-0 leading-none text-term-fg">
-              {t('title')}
-            </h2>
-          </div>
-          <div className="text-[11px] text-term-fg-faint font-mono inline-flex items-center gap-2">
-            <span className="w-[7px] h-[7px] rounded-full bg-term-accent shadow-[0_0_8px_var(--term-accent)] animate-pulse" />
-            <span>{t('updated')}</span>
-          </div>
-        </div>
+    <section className={cn(sectionPad, "border-b border-term-border bg-term-bg text-term-fg")}>
+      <div className="mx-auto max-w-[1280px]">
+        <SectionHeading
+          eyebrow={t("tag")}
+          title={t("title")}
+          action={
+            <p className="m-0 font-mono text-[12px] text-term-fg-faint">
+              {t("updated", { date: updated })}
+            </p>
+          }
+        />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 bg-term-bg-elevated border border-term-border rounded-md">
-          {currentlyData.map((it: any, i: number) => (
-            <div key={i} className="p-6 md:p-7 border-b sm:border-b-0 sm:border-r border-term-border last:border-b-0 sm:last:border-r-0 flex flex-col gap-2.5">
-              <div className="text-[11px] text-term-fg-faint tracking-[0.1em]">
-                ./{it.label[locale].replace(/\s+/g, '_')}
+        <div className={cn(card, "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4")}>
+          {currentlyData.items.map((it) => (
+            <div
+              key={it.id}
+              className="flex flex-col gap-2 border-b border-term-border p-6 last:border-b-0 sm:[&:nth-child(n+3)]:border-b-0 sm:[&:nth-child(odd)]:border-r lg:border-b-0 lg:border-r lg:last:border-r-0 md:p-7"
+            >
+              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-term-fg-faint">
+                {it.label[locale]}
               </div>
-              <div className="text-base font-[600] text-term-fg leading-[1.3]">{typeof it.val === 'string' ? it.val : it.val[locale]}</div>
-              <div className="text-[11px] text-term-fg-muted mt-auto leading-[1.5]">{it.sub[locale]}</div>
+              <div className="text-[17px] font-semibold leading-[1.3] text-term-fg">
+                {it.val[locale]}
+              </div>
+              <div className="mt-auto text-[13px] leading-[1.5] text-term-fg-muted">
+                {it.sub[locale]}
+              </div>
             </div>
           ))}
         </div>

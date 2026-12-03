@@ -21,7 +21,7 @@ export default function ProjectGallery({ images, title }: ProjectGalleryProps) {
 
   return (
     <div className="mb-12">
-      <div className="text-[11px] text-term-accent tracking-[0.18em] mb-3 uppercase">
+      <div className="mb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-term-fg-muted">
         {t("screenshots")}
       </div>
 
@@ -29,7 +29,7 @@ export default function ProjectGallery({ images, title }: ProjectGalleryProps) {
       <button
         onClick={() => setOpen(true)}
         aria-label={`Open ${title} screenshot`}
-        className="relative w-full aspect-video rounded-md overflow-hidden border border-term-border bg-term-bg-inset cursor-pointer block group"
+        className="relative w-full aspect-video rounded-lg overflow-hidden border border-term-border bg-term-bg-inset cursor-pointer block group"
       >
         <FadeImage
           key={images[active]}

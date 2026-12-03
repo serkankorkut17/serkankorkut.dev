@@ -2,7 +2,9 @@
 
 import { useState, useRef, useEffect, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import SectionHeading from "@/components/sections/SectionHeading";
+import { sectionPad } from "@/lib/styles";
 import {
   getAllProjects,
   getProjectBySlug,
@@ -31,6 +33,7 @@ const WELCOME = `${SITE_NAME} — interactive shell. type 'help' to start.`;
 export default function Terminal() {
   const router = useRouter();
   const locale = useLocale() as Locale;
+  const t = useTranslations("Terminal");
   const { theme, toggle } = useTheme();
 
   const [lines, setLines] = useState<Line[]>([{ kind: "out", text: WELCOME }]);
@@ -47,7 +50,7 @@ export default function Terminal() {
       .map((p) => `  ${p.n}  ${p.slug.padEnd(22)} ${p.title[locale]}`)
       .join("\n");
 
-  const about = `${SITE_NAME} — ${SITE_TAGLINE} @ MapaGlobal.\nJava / Spring Boot, MSSQL, Oracle; payments (FAST, BKM, EFT, SWIFT).\ntype 'ls' to see projects, 'contact' to reach out.`;
+  const about = `${SITE_NAME} — ${SITE_TAGLINE} @ MapaGlobal.\nJava / Spring Boot, MSSQL, Oracle.\ntype 'ls' to see projects, 'contact' to reach out.`;
 
   // Returns the output line to append (text "" appends nothing).
   const run = (raw: string): { text: string; kind: Line["kind"] } => {
@@ -114,25 +117,20 @@ export default function Terminal() {
   };
 
   return (
-    <section className="bg-term-bg-inset text-term-fg font-mono py-24 px-8 border-b border-term-border w-full">
+    <section className={`${sectionPad} border-b border-term-border bg-term-bg-inset text-term-fg`}>
       <div className="max-w-[1280px] mx-auto">
-        <div className="text-[11px] text-term-accent tracking-[0.18em] mb-3 uppercase">
-          {"// try_me.sh"}
-        </div>
-        <h2 className="font-display text-[40px] md:text-[48px] font-[800] tracking-[-0.03em] m-0 mb-8 leading-none text-term-fg">
-          Talk to the shell
-        </h2>
+        <SectionHeading eyebrow={t("tag")} title={t("title")} sub={t("sub")} />
 
         <div
           onClick={() => inputRef.current?.focus()}
-          className="bg-term-bg-elevated border border-term-border rounded-md overflow-hidden shadow-[0_16px_40px_rgba(0,0,0,0.06)] dark:shadow-[0_24px_48px_rgba(0,0,0,0.4)] cursor-text"
+          className="bg-term-bg-elevated border border-term-border rounded-lg overflow-hidden font-mono shadow-[0_16px_40px_rgba(0,0,0,0.06)] dark:shadow-[0_24px_48px_rgba(0,0,0,0.4)] cursor-text"
         >
           {/* window chrome */}
-          <div className="h-8 bg-term-bg-inset border-b border-term-border flex items-center px-3 gap-2">
+          <div className="h-9 bg-term-bg-inset border-b border-term-border flex items-center px-4 gap-2" aria-hidden="true">
             <div className="flex gap-[6px]">
-              <div className="w-[11px] h-[11px] rounded-full bg-[#ff5f57]" />
-              <div className="w-[11px] h-[11px] rounded-full bg-[#febc2e]" />
-              <div className="w-[11px] h-[11px] rounded-full bg-[#28c840]" />
+              <div className="w-[10px] h-[10px] rounded-full bg-term-border" />
+              <div className="w-[10px] h-[10px] rounded-full bg-term-border" />
+              <div className="w-[10px] h-[10px] rounded-full bg-term-border" />
             </div>
             <div className="ml-auto text-[11px] text-term-fg-faint">
               visitor@serkankorkut.dev
@@ -142,7 +140,7 @@ export default function Terminal() {
           {/* body */}
           <div
             ref={bodyRef}
-            className="p-5 h-[360px] overflow-y-auto text-[13px] leading-[1.7]"
+            className="p-5 h-[300px] overflow-y-auto text-[13px] leading-[1.7]"
           >
             {lines.map((l, i) => {
               if (l.kind === "in") {

@@ -9,3 +9,6 @@ export const GITHUB_URL =
 export const LINKEDIN_URL =
   process.env.NEXT_PUBLIC_LINKEDIN_URL ||
   "https://www.linkedin.com/in/serkankorkut";
+
+export const EMAIL =
+  process.env.NEXT_PUBLIC_EMAIL_HANDLE || "serkan@serkankorkut.dev";

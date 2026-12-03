@@ -2,6 +2,8 @@
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
+import { Send } from "lucide-react";
+import { btnPrimary } from "@/lib/styles";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -37,91 +39,88 @@ export default function ContactForm() {
 
   const sending = status === "sending";
 
+  const field =
+    "w-full rounded-md border border-term-border bg-term-bg px-3.5 py-3 text-[15px] text-term-fg outline-none transition-colors placeholder:text-term-fg-faint focus:border-term-accent disabled:opacity-60";
+  const label = "text-[13px] font-medium text-term-fg";
+
   return (
     <form
       onSubmit={onSubmit}
-      className="bg-term-bg-elevated border border-term-border rounded-md overflow-hidden flex flex-col h-full"
+      className="flex h-full flex-col gap-5 rounded-lg border border-term-border bg-term-bg-elevated p-6 md:p-8"
     >
-      <div className="h-8 bg-term-bg-inset border-b border-term-border flex items-center px-3 gap-2 shrink-0">
-        <div className="flex gap-[6px]">
-          <div className="w-[11px] h-[11px] rounded-full bg-[#ff5f57]" />
-          <div className="w-[11px] h-[11px] rounded-full bg-[#febc2e]" />
-          <div className="w-[11px] h-[11px] rounded-full bg-[#28c840]" />
-        </div>
-        <div className="ml-auto text-[11px] text-term-fg-faint">{t("message")}</div>
-      </div>
+      <h2 className="m-0 text-[20px] font-semibold tracking-[-0.01em] text-term-fg">
+        {t("formTitle")}
+      </h2>
 
-      <div className="p-6 flex flex-col gap-4 flex-1">
-        {/* Honeypot — hidden from users; bots that fill it are dropped server-side */}
-        <input
-          type="text"
-          name="company"
-          tabIndex={-1}
-          autoComplete="off"
-          aria-hidden="true"
-          value={form.company}
-          onChange={update("company")}
-          style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
-        />
+      {/* Honeypot — hidden from users; bots that fill it are dropped server-side */}
+      <input
+        type="text"
+        name="company"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        value={form.company}
+        onChange={update("company")}
+        style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
+      />
 
-        <label className="flex flex-col gap-1.5 shrink-0">
-          <span className="text-[11px] text-term-fg-faint tracking-[0.1em]">
-            <span className="text-term-accent">$</span> {t("nameLabel")}
-          </span>
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <label className="flex flex-col gap-2">
+          <span className={label}>{t("nameLabel")}</span>
           <input
             required
+            name="name"
+            autoComplete="name"
             value={form.name}
             onChange={update("name")}
             disabled={sending}
-            className="w-full bg-term-bg-inset border border-term-border rounded-[4px] p-3 font-mono text-sm text-term-fg outline-none focus:border-term-accent transition-colors disabled:opacity-60"
+            className={field}
             placeholder={t("namePlaceholder")}
           />
         </label>
 
-        <label className="flex flex-col gap-1.5 shrink-0">
-          <span className="text-[11px] text-term-fg-faint tracking-[0.1em]">
-            <span className="text-term-accent">$</span> {t("emailLabel")}
-          </span>
+        <label className="flex flex-col gap-2">
+          <span className={label}>{t("emailLabel")}</span>
           <input
             required
             type="email"
+            name="email"
+            autoComplete="email"
             value={form.email}
             onChange={update("email")}
             disabled={sending}
-            className="w-full bg-term-bg-inset border border-term-border rounded-[4px] p-3 font-mono text-sm text-term-fg outline-none focus:border-term-accent transition-colors disabled:opacity-60"
+            className={field}
             placeholder={t("emailPlaceholder")}
           />
         </label>
+      </div>
 
-        <label className="flex flex-col gap-1.5 flex-1">
-          <span className="text-[11px] text-term-fg-faint tracking-[0.1em] shrink-0">
-            <span className="text-term-accent">$</span> {t("messageLabel")}
-          </span>
-          <textarea
-            required
-            minLength={10}
-            value={form.message}
-            onChange={update("message")}
-            disabled={sending}
-            className="w-full bg-term-bg-inset border border-term-border rounded-[4px] p-3 font-mono text-sm text-term-fg outline-none focus:border-term-accent transition-colors resize-none flex-1 min-h-[100px] disabled:opacity-60"
-            placeholder={t("messagePlaceholder")}
-          />
-        </label>
+      <label className="flex flex-1 flex-col gap-2">
+        <span className={label}>{t("messageLabel")}</span>
+        <textarea
+          required
+          minLength={10}
+          name="message"
+          value={form.message}
+          onChange={update("message")}
+          disabled={sending}
+          className={`${field} min-h-[160px] flex-1 resize-y`}
+          placeholder={t("messagePlaceholder")}
+        />
+      </label>
 
-        {status === "success" && (
-          <p className="m-0 text-[13px] text-term-accent">› {t("success")}</p>
-        )}
-        {status === "error" && (
-          <p className="m-0 text-[13px] text-[#ff5f57]">› {t("error")}</p>
-        )}
-
+      <div className="flex flex-col-reverse items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p role="status" className="m-0 text-[14px]">
+          {status === "success" && <span className="text-term-fg">{t("success")}</span>}
+          {status === "error" && <span className="text-[#e5484d]">{t("error")}</span>}
+        </p>
         <button
           type="submit"
           disabled={sending}
-          className="mt-2 shrink-0 bg-term-accent text-black border-none py-[14px] px-5 font-mono text-[13px] font-[700] cursor-pointer rounded-[3px] flex items-center justify-between hover:opacity-90 transition-opacity motion-reduce:transition-none disabled:opacity-60 disabled:cursor-not-allowed"
+          className={`${btnPrimary} shrink-0 cursor-pointer border-none disabled:cursor-not-allowed disabled:opacity-60`}
         >
-          <span>{sending ? t("sending") : t("sendBtn")}</span>
-          <span>↵</span>
+          {sending ? t("sending") : t("sendBtn")}
+          <Send className="size-4" aria-hidden="true" />
         </button>
       </div>
     </form>

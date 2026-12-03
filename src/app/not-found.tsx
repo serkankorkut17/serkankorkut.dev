@@ -1,36 +1,29 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { Eyebrow } from "@/components/sections/SectionHeading";
+import { btnPrimary, btnSecondary } from "@/lib/styles";
 
 export default async function NotFound() {
   const t = await getTranslations("NotFoundPage");
 
   return (
-    <main className="min-h-[calc(100vh-56px)] flex items-center justify-center bg-term-bg text-term-fg font-mono px-8 border-b border-term-border">
-      <div className="max-w-[560px] w-full">
-        <div className="text-[11px] text-term-accent tracking-[0.18em] mb-4 uppercase">
-          {"// 404"}
-        </div>
-        <h1 className="font-display text-[80px] md:text-[120px] font-[800] leading-none tracking-[-0.04em] m-0 text-term-fg">
-          404
+    <main className="flex min-h-[calc(100vh-56px)] items-center justify-center border-b border-term-border bg-term-bg px-6 text-term-fg md:px-8">
+      <div className="w-full max-w-[560px]">
+        <Eyebrow className="mb-6">{t("tag")}</Eyebrow>
+        <h1 className="m-0 font-display text-[40px] font-semibold leading-[1.05] tracking-[-0.035em] text-term-fg md:text-[56px]">
+          {t("description")}
         </h1>
-        <p className="mt-5 text-sm text-term-fg-muted">
-          <span className="text-term-accent">$</span> cat {t("title").toLowerCase()}
-        </p>
-        <p className="mt-2 text-[13px] text-term-fg-faint leading-[1.7] max-w-[480px]">
+        <p className="mt-5 max-w-[480px] text-[15px] leading-[1.7] text-term-fg-muted">
           {t("longDescription")}
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link
-            href="/"
-            className="bg-term-accent text-black px-5 py-3 font-mono text-[13px] font-[700] rounded-[3px] no-underline flex items-center gap-2 hover:opacity-90 transition-opacity motion-reduce:transition-none"
-          >
-            {t("backToHome")} <span className="opacity-70">↵</span>
+          <Link href="/" className={btnPrimary}>
+            {t("backToHome")}
+            <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
-          <Link
-            href="/contact"
-            className="bg-transparent border border-term-border text-term-fg px-5 py-3 font-mono text-[13px] rounded-[3px] no-underline flex items-center gap-2 hover:border-term-accent hover:text-term-accent transition-colors motion-reduce:transition-none"
-          >
-            {t("contact")} <span className="text-term-fg-faint">→</span>
+          <Link href="/contact" className={btnSecondary}>
+            {t("contact")}
           </Link>
         </div>
       </div>

@@ -1,6 +1,9 @@
-[
-  { "id": "working", "label": { "en": "working on", "tr": "üzerinde çalışıyor" }, "val": "FAST · BKM · EFT · SWIFT", "sub": { "en": "maintaining + supporting integrations @ MapaGlobal", "tr": "entegrasyon bakımı + teknik destek @ MapaGlobal" } },
-  { "id": "learning", "label": { "en": "learning", "tr": "öğreniyor" }, "val": "Spring Boot internals", "sub": { "en": "JPA, transactions, query plans", "tr": "JPA, transactionlar, query planları" } },
-  { "id": "exploring", "label": { "en": "exploring", "tr": "keşfediyor" }, "val": { "en": "FAST & SWIFT internals", "tr": "FAST & SWIFT iç yapısı" }, "sub": { "en": "message specs, ISO 20022, edge cases", "tr": "mesaj şartnameleri, ISO 20022, uç durumlar" } },
-  { "id": "side", "label": { "en": "side projects", "tr": "yan projeler" }, "val": "Next.js · React · React Native", "sub": { "en": "weekends, just for fun", "tr": "hafta sonları, eğlence için" } }
-]
+{
+  "updated": "2026-12-03",
+  "items": [
+    { "id": "work", "label": { "en": "Work", "tr": "İş" }, "val": { "en": "Payment integrations", "tr": "Ödeme entegrasyonları" }, "sub": { "en": "FAST, BKM, EFT and SWIFT at MapaGlobal", "tr": "MapaGlobal'da FAST, BKM, EFT ve SWIFT" } },
+    { "id": "learning", "label": { "en": "Learning", "tr": "Öğreniyorum" }, "val": { "en": "Spring Boot in depth", "tr": "Spring Boot'u derinlemesine" }, "sub": { "en": "JPA, transactions, query plans", "tr": "JPA, transaction'lar, sorgu planları" } },
+    { "id": "reading", "label": { "en": "Reading up on", "tr": "Araştırıyorum" }, "val": { "en": "ISO 20022", "tr": "ISO 20022" }, "sub": { "en": "The message formats behind FAST and SWIFT", "tr": "FAST ve SWIFT'in arkasındaki mesaj formatları" } },
+    { "id": "side", "label": { "en": "Side projects", "tr": "Yan projeler" }, "val": { "en": "Next.js & React Native", "tr": "Next.js & React Native" }, "sub": { "en": "On weekends, mostly for fun", "tr": "Hafta sonları, çoğunlukla keyfine" } }
+  ]
+}

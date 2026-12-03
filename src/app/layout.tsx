@@ -3,8 +3,7 @@ import "./globals.css";
 
 import ScrollToTopButton from "@/components/Mouse/Scroll";
 
-// Import fonts
-import { Montserrat, Orbitron, JetBrains_Mono } from "next/font/google";
+import { Geist, JetBrains_Mono } from "next/font/google";
 import { cn } from "@/lib/utils";
 import Navigation from "@/components/layout/Navigation";
 import Footer from "@/components/layout/Footer";
@@ -14,22 +13,16 @@ import { SITE_URL, SITE_NAME, SITE_TAGLINE, SITE_DESCRIPTION } from "@/lib/site"
 import JsonLd from "@/components/seo/JsonLd";
 import CommandPalette from "@/components/command/CommandPalette";
 
-const montserrat = Montserrat({
-	weight: ["400", "500", "600", "700", "800", "900"],
-	subsets: ["latin"],
-});
-
-const orbitron = Orbitron({
-	subsets: ["latin"],
-	variable: "--font-display",
+const geist = Geist({
+	subsets: ["latin", "latin-ext"],
+	variable: "--font-geist",
 });
 
 const jetbrains = JetBrains_Mono({
-	subsets: ["latin"],
-	variable: "--font-mono",
+	subsets: ["latin", "latin-ext"],
+	variable: "--font-jetbrains",
 });
 
-// Export the metadata
 export const metadata: Metadata = {
 	metadataBase: new URL(SITE_URL),
 	title: {
@@ -60,7 +53,11 @@ export default async function RootLayout({
 	const messages = await getMessages();
 
 	return (
-		<html lang={locale} className={cn(orbitron.variable, jetbrains.variable)}>
+		<html
+			lang={locale}
+			className={cn(geist.variable, jetbrains.variable)}
+			suppressHydrationWarning
+		>
 			<head>
 				<script
 					dangerouslySetInnerHTML={{
@@ -84,9 +81,7 @@ export default async function RootLayout({
 				/>
 				<link rel="manifest" href="/site.webmanifest" />
 			</head>
-			<body
-				className={`${montserrat.className} bg-term-bg text-term-fg`}
-			>
+			<body className="bg-term-bg font-sans text-term-fg antialiased">
 				<JsonLd />
 				<NextIntlClientProvider locale={locale} messages={messages}>
 					<Navigation />

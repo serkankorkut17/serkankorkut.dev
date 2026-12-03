@@ -9,6 +9,7 @@ import {
 } from "react";
 import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
+import { Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { getAllProjects, type Locale } from "@/lib/projects";
 import { useTheme } from "@/hooks/useTheme";
@@ -126,14 +127,14 @@ export default function CommandPalette() {
       aria-modal="true"
       aria-label="Command palette"
       onClick={close}
-      className="fixed inset-0 z-[300] bg-black/60 flex items-start justify-center pt-[12vh] px-4 font-mono"
+      className="fixed inset-0 z-[300] bg-black/60 flex items-start justify-center pt-[12vh] px-4 backdrop-blur-[2px]"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[560px] bg-term-bg-elevated border border-term-border rounded-md overflow-hidden shadow-[0_24px_48px_rgba(0,0,0,0.4)]"
+        className="w-full max-w-[560px] bg-term-bg-elevated border border-term-border rounded-lg overflow-hidden shadow-[0_24px_48px_rgba(0,0,0,0.4)]"
       >
         <div className="flex items-center gap-2 px-4 border-b border-term-border">
-          <span className="text-term-accent text-[13px]">$</span>
+          <Search className="size-4 text-term-fg-faint" aria-hidden="true" />
           <input
             ref={inputRef}
             value={query}
@@ -144,17 +145,17 @@ export default function CommandPalette() {
             onKeyDown={onInputKeyDown}
             spellCheck={false}
             aria-label="Search commands"
-            placeholder="Jump to… (projects, theme, lang)"
-            className="flex-1 bg-transparent border-none outline-none py-3.5 text-sm text-term-fg font-mono"
+            placeholder={locale === "tr" ? "Sayfa, proje ya da ayar ara…" : "Search pages, projects, settings…"}
+            className="flex-1 bg-transparent border-none outline-none py-3.5 text-[15px] text-term-fg placeholder:text-term-fg-faint"
           />
-          <kbd className="text-[10px] text-term-fg-faint border border-term-border rounded px-1.5 py-0.5">
+          <kbd className="font-mono text-[10px] text-term-fg-faint border border-term-border rounded px-1.5 py-0.5">
             esc
           </kbd>
         </div>
 
         <ul className="list-none m-0 p-1.5 max-h-[320px] overflow-y-auto">
           {filtered.length === 0 && (
-            <li className="px-3 py-3 text-[13px] text-term-fg-faint">no matches</li>
+            <li className="px-3 py-3 text-[13px] text-term-fg-faint">{locale === "tr" ? "Sonuç yok" : "No results"}</li>
           )}
           {filtered.map((a, i) => (
             <li key={a.id}>
@@ -162,15 +163,12 @@ export default function CommandPalette() {
                 onMouseEnter={() => setSelected(i)}
                 onClick={() => runAt(i)}
                 className={cn(
-                  "w-full text-left flex items-center gap-3 px-3 py-2.5 rounded text-[13px] cursor-pointer border-none bg-transparent font-mono transition-colors motion-reduce:transition-none",
+                  "w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-md text-[14px] cursor-pointer border-none bg-transparent transition-colors motion-reduce:transition-none",
                   i === selected ? "bg-term-bg-inset text-term-fg" : "text-term-fg-muted"
                 )}
               >
-                <span className={i === selected ? "text-term-accent" : "text-term-fg-faint"}>
-                  ›
-                </span>
                 <span className="flex-1">{a.label}</span>
-                <span className="text-[10px] text-term-fg-faint tracking-[0.1em] uppercase">
+                <span className="font-mono text-[10px] text-term-fg-faint tracking-[0.1em] uppercase">
                   {a.hint}
                 </span>
               </button>

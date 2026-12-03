@@ -1,102 +1,140 @@
 "use client";
-/* eslint-disable @typescript-eslint/no-explicit-any */
 
-import React, { useState } from 'react';
-import { useTranslations } from 'next-intl';
-import ContactForm from './ContactForm';
+import { useState, type ComponentType } from "react";
+import { ArrowUpRight, AtSign, Code2, Mail, MapPin, Plus } from "lucide-react";
+import { useTranslations } from "next-intl";
+import ContactForm from "./ContactForm";
+import SectionHeading from "./SectionHeading";
+import { card, sectionPad } from "@/lib/styles";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/lib/site";
+import { cn } from "@/lib/utils";
+
+interface Channel {
+  k: string;
+  label: string;
+  val: string;
+  href?: string;
+  Icon: ComponentType<{ className?: string }>;
+}
+
+interface Faq {
+  q: string;
+  a: string;
+}
 
 export default function Contact() {
-  const t = useTranslations('Contact');
+  const t = useTranslations("Contact");
   const [openFaq, setOpenFaq] = useState(0);
 
-  const cards = [
-    { k: 'email', label: 'email', val: process.env.NEXT_PUBLIC_EMAIL_HANDLE || 'serkan@serkankorkut.dev', href: process.env.NEXT_PUBLIC_EMAIL_URL || '#' },
-    { k: 'location', label: 'location', val: process.env.NEXT_PUBLIC_LOCATION_HANDLE || 'İstanbul, Türkiye', href: process.env.NEXT_PUBLIC_LOCATION_URL || '#' },
-    { k: 'github', label: 'github', val: process.env.NEXT_PUBLIC_GITHUB_HANDLE || '@serkankorkut', href: process.env.NEXT_PUBLIC_GITHUB_URL || '#' },
-    { k: 'linkedin', label: 'linkedin', val: process.env.NEXT_PUBLIC_LINKEDIN_HANDLE || 'in/serkankorkut', href: process.env.NEXT_PUBLIC_LINKEDIN_URL || '#' },
-    { k: 'instagram', label: 'instagram', val: process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE || '@serkankorkut', href: process.env.NEXT_PUBLIC_INSTAGRAM_URL || '#' },
-    { k: 'facebook', label: 'facebook', val: process.env.NEXT_PUBLIC_FACEBOOK_HANDLE || '/serkankorkut', href: process.env.NEXT_PUBLIC_FACEBOOK_URL || '#' }
+  const channels: Channel[] = [
+    {
+      k: "email",
+      label: t("email"),
+      val: EMAIL,
+      href: process.env.NEXT_PUBLIC_EMAIL_URL || `mailto:${EMAIL}`,
+      Icon: Mail,
+    },
+    {
+      k: "github",
+      label: t("github"),
+      val: process.env.NEXT_PUBLIC_GITHUB_HANDLE || "@serkankorkut17",
+      href: GITHUB_URL,
+      Icon: Code2,
+    },
+    {
+      k: "linkedin",
+      label: t("linkedin"),
+      val: process.env.NEXT_PUBLIC_LINKEDIN_HANDLE || "in/serkankorkut",
+      href: LINKEDIN_URL,
+      Icon: AtSign,
+    },
+    {
+      k: "location",
+      label: t("location"),
+      val: process.env.NEXT_PUBLIC_LOCATION_HANDLE || "İstanbul, Türkiye",
+      Icon: MapPin,
+    },
   ];
 
-  const yesItems: any = t.raw('yesItems');
-  const noItems: any = t.raw('noItems');
-  const faqObj: any = t.raw('faq');
-  const faq = Object.values(faqObj);
+  const faq = Object.values(t.raw("faq") as Record<string, Faq>);
 
   return (
-    <section className="bg-term-bg-inset text-term-fg font-mono py-24 px-8 border-b border-term-border w-full">
-      <div className="max-w-[1280px] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-8 md:gap-16 mb-14 items-end">
-          <div>
-            <div className="text-[11px] text-term-accent tracking-[0.18em] mb-4 uppercase">{t('tag')}</div>
-            <h2 className="font-display text-[40px] md:text-[56px] leading-none font-[800] tracking-[-0.03em] m-0 text-term-fg">{t('title')}</h2>
-          </div>
-          <p className="text-base text-term-fg-muted m-0 max-w-[480px] md:justify-self-end">{t('sub')}</p>
-        </div>
+    <section className={cn(sectionPad, "border-b border-term-border bg-term-bg text-term-fg")}>
+      <div className="mx-auto max-w-[1280px]">
+        <SectionHeading as="h1" eyebrow={t("tag")} title={t("title")} sub={t("sub")} />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_1fr]">
           <ContactForm />
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 content-start">
-            {cards.map((c) => (
-              <a key={c.k} href={c.href} target="_blank" rel="noopener noreferrer" className="bg-term-bg-elevated border border-term-border rounded-md p-6 cursor-pointer flex flex-col gap-2.5 min-h-[140px] hover:border-term-accent transition-colors group no-underline">
-                <div className="text-[11px] text-term-fg-faint tracking-[0.15em]">./{c.label}</div>
-                <div className="text-base text-term-fg font-[600] mt-auto">{c.val}</div>
-                <div className="text-xs text-term-accent group-hover:translate-x-1 transition-transform w-fit">{t('openBtn')}</div>
-              </a>
-            ))}
+
+          <div className="flex flex-col">
+            <h2 className="m-0 mb-4 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-term-fg-muted">
+              {t("channels")}
+            </h2>
+            <ul className={cn(card, "m-0 list-none p-0")}>
+              {channels.map(({ k, label, val, href, Icon }) => {
+                const body = (
+                  <>
+                    <Icon className="size-4 shrink-0 text-term-fg-faint" aria-hidden="true" />
+                    <div className="min-w-0 flex-1">
+                      <div className="text-[12px] text-term-fg-faint">{label}</div>
+                      <div className="truncate text-[15px] font-medium text-term-fg">{val}</div>
+                    </div>
+                    {href && (
+                      <ArrowUpRight
+                        className="size-4 shrink-0 text-term-fg-faint transition-colors group-hover:text-term-accent"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </>
+                );
+                const rowCls = "flex items-center gap-4 px-5 py-4";
+                return (
+                  <li key={k} className="border-b border-term-border last:border-b-0">
+                    {href ? (
+                      <a
+                        href={href}
+                        {...(href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                        className={cn(rowCls, "group no-underline transition-colors hover:bg-term-bg-inset")}
+                      >
+                        {body}
+                      </a>
+                    ) : (
+                      <div className={rowCls}>{body}</div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </div>
 
-        <div className="mt-16">
-          <div className="text-[11px] text-term-accent tracking-[0.18em] mb-3">{t('lookingHead')}</div>
-          <h3 className="font-display text-[32px] font-[700] tracking-[-0.02em] m-0 mb-6 text-term-fg">{t('lookingTitle')}</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-term-bg-elevated border border-term-border rounded-md p-6 border-l-[3px] border-l-term-accent">
-              <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-dashed border-term-border">
-                <span className="w-[18px] h-[18px] rounded-[3px] bg-term-accent flex items-center justify-center text-xs font-[700] text-black">✓</span>
-                <span className="text-term-fg font-[600] text-sm">{t('yes')}</span>
-              </div>
-              <ul className="list-none m-0 p-0 flex flex-col gap-3">
-                {yesItems.map((it: any, i: number) => (
-                  <li key={i} className="flex gap-2.5 text-[13px] text-term-fg-muted leading-[1.5]">
-                    <span className="text-term-accent">›</span><span>{it}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="bg-term-bg-elevated border border-term-border rounded-md p-6 border-l-[3px] border-l-term-fg-muted">
-              <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-dashed border-term-border">
-                <span className="w-[18px] h-[18px] rounded-[3px] bg-term-bg-inset border border-term-border flex items-center justify-center text-xs font-[700] text-term-fg-muted">✗</span>
-                <span className="text-term-fg font-[600] text-sm">{t('no')}</span>
-              </div>
-              <ul className="list-none m-0 p-0 flex flex-col gap-3">
-                {noItems.map((it: any, i: number) => (
-                  <li key={i} className="flex gap-2.5 text-[13px] text-term-fg-faint leading-[1.5] line-through decoration-term-fg-muted">
-                    <span className="text-term-fg-faint no-underline">›</span><span>{it}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-16">
-          <div className="text-[11px] text-term-accent tracking-[0.18em] mb-3">{t('faqHead')}</div>
-          <h3 className="font-display text-[32px] font-[700] tracking-[-0.02em] m-0 mb-6 text-term-fg">{t('faqTitle')}</h3>
-          <div className="bg-term-bg-elevated border border-term-border rounded-md overflow-hidden">
-            {faq.map((f: any, i: number) => {
+        <div className="mt-20">
+          <h2 className="m-0 mb-6 font-display text-[28px] font-semibold tracking-[-0.03em] text-term-fg">
+            {t("faqTitle")}
+          </h2>
+          <div className="border-t border-term-border">
+            {faq.map((f, i) => {
               const open = openFaq === i;
               return (
-                <div key={i} className={`border-b border-term-border last:border-b-0`}>
-                  <button onClick={() => setOpenFaq(open ? -1 : i)} className="w-full flex items-center gap-4 p-5 md:px-6 bg-transparent data-[state=open]:bg-term-bg-inset border-none cursor-pointer text-left font-mono text-term-fg transition-colors hover:bg-term-bg-inset" data-state={open ? 'open' : 'closed'}>
-                    <span className="text-term-accent text-[13px] font-[700] min-w-[28px]">Q{String(i + 1).padStart(2, '0')}</span>
-                    <span className="flex-1 text-sm font-[500]">{f.q}</span>
-                    <span className="text-term-fg-muted text-base">{open ? '–' : '+'}</span>
+                <div key={f.q} className="border-b border-term-border">
+                  <button
+                    onClick={() => setOpenFaq(open ? -1 : i)}
+                    aria-expanded={open}
+                    className="flex w-full cursor-pointer items-center gap-4 border-none bg-transparent py-5 text-left text-term-fg"
+                  >
+                    <span className="flex-1 text-[16px] font-medium">{f.q}</span>
+                    <Plus
+                      className={cn(
+                        "size-4 shrink-0 text-term-fg-muted transition-transform motion-reduce:transition-none",
+                        open && "rotate-45"
+                      )}
+                      aria-hidden="true"
+                    />
                   </button>
                   {open && (
-                    <div className="px-6 pb-6 pt-0 md:pl-[68px] text-[13px] leading-[1.7] text-term-fg-muted bg-term-bg-inset">
-                      <span className="text-term-accent">›</span> {f.a}
-                    </div>
+                    <p className="m-0 max-w-[720px] pb-6 text-[15px] leading-[1.7] text-term-fg-muted">
+                      {f.a}
+                    </p>
                   )}
                 </div>
               );

@@ -1,266 +1,62 @@
 {
-  "PageHeader": {
-    "title": "ANA SAYFA"
-  },
   "NotFoundPage": {
     "title": "Bulunamadı",
     "description": "Aradığınız sayfa bulunamadı.",
     "longDescription": "Sayfa taşınmış, silinmiş ya da URL yanlış yazılmış olabilir. Ana sayfaya dönebilir ya da iletişim sayfasından bana ulaşabilirsiniz.",
     "backToHome": "Ana Sayfa'ya Dön",
-    "contact": "İletişim"
-  },
-  "QRPage": {
-    "title": "QR Kod Oluşturucu",
-    "description": "Logo ve renklerle özel QR kodları oluşturun",
-    "content": {
-      "label": "İçerik",
-      "placeholder": "Metin veya URL giriniz",
-      "required": "Gerekli",
-      "examples": {
-        "title": "Örnek Kullanımlar:",
-        "website": "Website: https://serkankorkut.dev",
-        "email": "E-posta: mailto:info@serkankorkut.dev",
-        "phone": "Telefon: tel:+905551234567",
-        "sms": "SMS: sms:+905551234567?body=Merhaba!",
-        "whatsapp": "WhatsApp: https://wa.me/905551234567?text=Merhaba!%20Size%20ulaşmak%20istiyorum.",
-        "wifi": "WiFi: WIFI:T:WPA;S:AgAdi;P:sifre;;",
-        "location": "Konum: geo:41.0082,28.9784",
-        "text": "Basit Metin: Merhaba Dünya! 👋",
-        "social": "Sosyal Medya: https://linkedin.com/in/serkankorkut17"
-      }
-    },
-    "errorLevel": {
-      "label": "Hata Düzeltme Seviyesi",
-      "low": "D - Düşük (~%7)",
-      "medium": "O - Orta (~%15)",
-      "quartile": "Ç - Çeyrek (~%25)",
-      "high": "Y - Yüksek (~%30)"
-    },
-    "logo": {
-      "label": "Logo Yükleme",
-      "helper": "PNG, JPG, GIF 10MB'a kadar",
-      "settings": "Logo Ayarları",
-      "maintainRatio": "En-boy oranını koru",
-      "size": "Logo Boyutu",
-      "width": "Genişlik (px)",
-      "height": "Yükseklik (px)",
-      "currentSize": "Mevcut boyut:",
-      "aspectMaintained": "(En-boy oranı korundu)",
-      "sizeSmall": "Küçük (%10)",
-      "sizeLarge": "Büyük (%40)"
-    },
-    "colors": {
-      "label": "Renkler",
-      "background": "Arkaplan",
-      "foreground": "Önplan"
-    },
-    "download": {
-      "title": "İndirme Seçenekleri",
-      "svg": "SVG İndir",
-      "png": "PNG İndir (HD)"
-    },
-    "preview": {
-      "live": "Canlı Önizleme",
-      "noContent": "Henüz İçerik Yok",
-      "noContentDesc": "QR kodunuzu oluşturmak için bir metin veya URL girin",
-      "content": "İçerik:"
-    }
-  },
-  "ImagePage": {
-    "title": "WebP Dönüştürücü",
-    "description": "HEIC dahil görselleri tek tek veya toplu şekilde WebP'ye dönüştürün",
-    "upload": {
-      "label": "Görsel Yükleme",
-      "badge": "Toplu destek",
-      "helper": "PNG, JPG, JPEG, WEBP, AVIF, HEIC, HEIF ve tarayıcının okuyabildiği diğer görseller desteklenir. Varsayılan profil: kalite %75, effort 4. İsterseniz dönüştürmeden önce maksimum çözünürlüğü de düşürebilirsiniz."
-    },
-    "settings": {
-      "quality": "Kalite",
-      "qualityHelper": "Daha yüksek kalite genelde daha büyük dosya boyutu üretir.",
-      "effort": "Effort",
-      "effortHelper": "Daha yüksek effort, daha uzun işlem süresi karşılığında daha iyi sıkıştırma dener.",
-      "effortOption": "Seviye {value}",
-      "resolution": "Maksimum çözünürlük",
-      "resolutionHelper": "Büyük görselleri en-boy oranını koruyarak küçültüp daha hafif çıktı alabilirsiniz.",
-      "resolutionOptionOriginal": "Orijinal çözünürlük",
-      "resolutionOptionMax": "En fazla {value}px",
-      "resolutionOptionMaxShort": "{value}px",
-      "resolutionOriginalShort": "Orijinal"
-    },
-    "summary": {
-      "totalFiles": "Toplam dosya",
-      "converted": "Dönüşen",
-      "saved": "Toplam kazanç {value}",
-      "totalOutput": "Toplam çıktı {value}"
-    },
-    "preview": {
-      "readyBadge": "Hazır: {count}"
-    },
-    "empty": {
-      "title": "Dönüştürülecek dosya bekleniyor",
-      "description": "Soldaki alandan tekli veya toplu görsel seçin. Dönüştür butonuyla tüm kuyruğu WebP'ye çevirip tek tek ya da ZIP olarak indirebilirsiniz."
-    },
-    "card": {
-      "outputName": "Çıktı: {value}",
-      "originalSize": "Orijinal boyut",
-      "convertedSize": "WebP boyutu",
-      "dimensions": "Boyutlar",
-      "profile": "Profil",
-      "profileValue": "Q{quality} / E{effort} / {resolution}"
-    },
-    "status": {
-      "idle": "Hazır",
-      "converting": "Dönüştürülüyor",
-      "done": "Tamamlandı",
-      "error": "Hata",
-      "awaiting": "Dönüşüm bekleniyor",
-      "heicPreview": "HEIC önizlemesi dönüşümden sonra görünür",
-      "unknownError": "Beklenmeyen bir hata oluştu.",
-      "limitExceeded": "Hesap seviyeniz için dosya boyutu limiti aşıldı.",
-      "tooManyRequests": "Çok fazla istek gönderildi. Lütfen bekleyip tekrar deneyin."
-    },
-    "actions": {
-      "convertAll": "Tümünü WebP'ye dönüştür",
-      "converting": "Dönüştürülüyor...",
-      "downloadZip": "Dönüşenleri ZIP indir",
-      "clear": "Listeyi temizle",
-      "convertOne": "Bu dosyayı dönüştür",
-      "reconvert": "Ayarları tekrar uygula",
-      "downloadOne": "WebP indir",
-      "remove": "Kaldır"
-    }
+    "contact": "İletişim",
+    "tag": "Hata 404"
   },
   "Navigation": {
-    "home": "anasayfa",
-    "projects": "projeler",
-    "contact": "iletisim",
-    "prefs": "// tercihler",
-    "navigation": "// navigasyon"
+    "home": "Ana sayfa",
+    "projects": "Projeler",
+    "contact": "İletişim",
+    "prefs": "Tercihler",
+    "navigation": "Menü",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat",
+    "toggleTheme": "Temayı değiştir",
+    "commandPalette": "Ara (Ctrl K)"
   },
   "Hero": {
-    "tag": "İŞ İÇİN MÜSAİT",
-    "title1": "Backend",
-    "title2": "mühendisi",
-    "title3": "'24'ten beri.",
-    "sub": "MapaGlobal'da Backend Engineer. FAST, BKM, EFT ve SWIFT üzerine kurulu ödeme entegrasyonu servislerimizi geliştirip bakımını yapıyor, hizmet sunduğumuz banka ve elektronik para / ödeme kuruluşlarına teknik destek sağlıyoruz.",
-    "cta1": "./projeleri_gor.sh",
-    "cta2": "./iletisim.sh",
-    "panel": "ŞU ANDA ODAKTAYIM",
-    "panelText": "MapaGlobal'da backend engineer — FAST, BKM, EFT ve SWIFT entegrasyon servislerimizin bakımını yapıyor ve hizmet sunduğumuz banka & EPÖ kuruluşlarına teknik destek sağlıyorum."
+    "tag": "Backend mühendisi · İstanbul",
+    "title": "Backend mühendisi,",
+    "accent": "ödeme sistemleri.",
+    "sub": "MapaGlobal'da backend mühendisiyim. Banka ve ödeme kuruluşlarını FAST, BKM, EFT ve SWIFT'e bağlayan servisler üzerinde çalışıyorum: yeni özellikler geliştiriyor, entegrasyon sorunlarının peşine düşüyor ve sistemin sorunsuz çalışmasını sağlıyorum.",
+    "cta1": "Projeleri gör",
+    "cta2": "İletişime geç",
+    "stackLabel": "Günlük"
   },
   "About": {
-    "tag": "// stack.config",
-    "title": "Çalıştığım teknolojiler",
-    "sub": "İş yerinde Java / Spring Boot, MSSQL ve Oracle — ödeme entegrasyonu servislerimizin bakımını yapıp hizmet sunduğumuz kuruluşlara destek veriyoruz. Stack içindeki yerlerine göre kategorize edildi.",
-    "collab": "birlikte çalışmak ister misin?",
-    "contact": "./iletisim.sh",
-    "cats": {
-      "backend": {
-        "label": "Backend & API",
-        "items": [
-          {
-            "name": "Java & Spring Boot",
-            "note": "Kurumsal servisler, REST API, JPA"
-          },
-          {
-            "name": "C# & .NET Core",
-            "note": "ASP.NET Core, iş mantığı katmanları"
-          },
-          {
-            "name": "Node.js & Express",
-            "note": "RESTful API'ler, servisler, sunucu tarafı TS"
-          },
-          {
-            "name": "Python & FastAPI",
-            "note": "Async API'ler, scripting, veri araçları"
-          }
-        ]
-      },
-      "data": {
-        "label": "Veritabanları",
-        "items": [
-          {
-            "name": "Microsoft SQL Server",
-            "note": "Günlük çalıştığım veritabanı"
-          },
-          {
-            "name": "Oracle Database",
-            "note": "Günlük çalıştığım veritabanı"
-          },
-          {
-            "name": "PostgreSQL & MySQL",
-            "note": "İlişkisel modelleme, migration"
-          },
-          {
-            "name": "MongoDB",
-            "note": "Doküman şemaları, aggregation"
-          }
-        ]
-      },
-      "frontend": {
-        "label": "Frontend & Araçlar",
-        "items": [
-          {
-            "name": "React & Next.js",
-            "note": "Etkileşimli, sunucu render uygulamalar"
-          },
-          {
-            "name": "TypeScript",
-            "note": "Uçtan uca tip güvenli arayüzler"
-          },
-          {
-            "name": "GraphQL & REST",
-            "note": "API kontratları, şema tasarımı"
-          }
-        ]
-      }
-    }
+    "tag": "Teknolojiler",
+    "title": "Kullandığım teknolojiler",
+    "sub": "İş yerinde MSSQL ve Oracle üzerinde Java ve Spring Boot. Geri kalanı yan projelerden ve üniversiteden.",
+    "collab": "Aklında bir proje ya da soru mu var?",
+    "contact": "İletişime geç"
   },
   "FeaturedWork": {
-    "tag": "// featured_work",
-    "title": "Yaptığım birkaç şey",
-    "viewAll": "tümünü gör"
+    "tag": "Projeler",
+    "title": "Öne çıkan projeler",
+    "viewAll": "Tüm projeler"
   },
   "CurrentlyStrip": {
-    "tag": "// now.log",
-    "title": "Şu an",
-    "updated": "mayıs 2026 güncel",
-    "items": {
-      "working": {
-        "label": "üzerinde çalışıyor",
-        "val": "FAST · BKM · EFT · SWIFT",
-        "sub": "entegrasyon bakımı + teknik destek @ MapaGlobal"
-      },
-      "learning": {
-        "label": "öğreniyor",
-        "val": "Spring Boot internals",
-        "sub": "JPA, transactionlar, query planları"
-      },
-      "exploring": {
-        "label": "keşfediyor",
-        "val": "FAST & SWIFT iç yapısı",
-        "sub": "mesaj şartnameleri, ISO 20022, uç durumlar"
-      },
-      "side": {
-        "label": "yan projeler",
-        "val": "Next.js · React · React Native",
-        "sub": "hafta sonları, eğlence için"
-      }
-    }
+    "tag": "Şu an",
+    "title": "Bu aralar",
+    "updated": "Güncelleme: {date}"
   },
   "Projects": {
-    "tag": "// projects.list",
-    "title": "Seçilmiş işler",
-    "sub": "Odaklı bir index. Projeyi açmak için bir satıra tıklayın.",
-    "col1": "NO.",
-    "col2": "YIL",
-    "col3": "PROJE",
-    "col4": "TEKNOLOJİ",
-    "col5": "GÖRÜNTÜLE"
+    "tag": "Projeler",
+    "title": "Projeler",
+    "sub": "2022–2024 arasında geliştirdiğim backend servisleri, birkaç full-stack uygulama ve üniversite projeleri.",
+    "col1": "#",
+    "col2": "Yıl",
+    "col3": "Proje",
+    "col4": "Teknolojiler"
   },
   "ProjectDetail": {
     "backToProjects": "Tüm projeler",
     "screenshots": "Ekran görüntüleri",
+    "about": "Proje hakkında",
     "viewSource": "Kaynak kod",
     "liveDemo": "Canlı demo",
     "noLive": "Canlı demo yok",
@@ -268,76 +64,57 @@
     "next": "Sonraki"
   },
   "Contact": {
-    "tag": "// iletisim.sh",
+    "tag": "İletişim",
     "title": "İletişime geç",
-    "sub": "MapaGlobal'da backend engineer. İşbirliği soruları, entegrasyon desteği veya sadece selam için yaz.",
-    "message": "~/mesaj.txt",
-    "nameLabel": "isim",
-    "namePlaceholder": "Ada Lovelace",
-    "emailLabel": "email",
-    "emailPlaceholder": "ada@example.com",
-    "messageLabel": "mesaj",
-    "messagePlaceholder": "Projenden bahset…",
-    "sendBtn": "./mesaj_gonder.sh",
+    "sub": "Ödeme entegrasyonlarıyla ilgili bir soru, üzerinde çalıştığın bir proje ya da sadece backend sohbeti — mesajın doğrudan gelen kutuma düşer.",
+    "formTitle": "Mesaj gönder",
+    "nameLabel": "Ad",
+    "namePlaceholder": "Adınız",
+    "emailLabel": "E-posta",
+    "emailPlaceholder": "siz@sirket.com",
+    "messageLabel": "Mesaj",
+    "messagePlaceholder": "Ne hakkında konuşmak istersiniz?",
+    "sendBtn": "Mesajı gönder",
     "sending": "Gönderiliyor…",
-    "success": "Mesaj gönderildi — döneceğim.",
-    "error": "Gönderilemedi. Tekrar dene ya da direkt mail at.",
-    "openBtn": "aç →",
-    "lookingHead": "// aradığım",
-    "lookingTitle": "Ne arıyorum",
-    "yes": "Evet, lütfen",
-    "yesItems": [
-      "Servislerimizi değerlendiren banka / EPÖ kuruluşları",
-      "FAST, BKM, EFT veya SWIFT entegrasyon soruları",
-      "Açık kaynak işbirlikleri & code review",
-      "Backend / ödeme sistemleri üzerine sohbet"
-    ],
-    "no": "Şu an değil",
-    "noItems": [
-      "Crypto / web3 token launchleri",
-      "Bağlamsız soğuk recruiter mesajları",
-      "Satıcı teklifleri — lütfen MapaGlobal'dan geçirin"
-    ],
-    "faqHead": "// sss.md",
+    "success": "Teşekkürler, mesajın ulaştı. En kısa sürede dönüş yapacağım.",
+    "error": "Bir sorun oluştu. Tekrar dene ya da doğrudan e-posta gönder.",
+    "channels": "Diğer kanallar",
+    "email": "E-posta",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "location": "Konum",
     "faqTitle": "Sıkça sorulanlar",
     "faq": {
       "q1": {
-        "q": "Nerede çalışıyorsun?",
-        "a": "MapaGlobal'da Backend Engineer. Ekibimiz Turkiye'nin ödeme altyapılarına (FAST, BKM, EFT) ve sınır ötesi için SWIFT'e bağlanan ödeme entegrasyonu servislerinin bakımını yapıyor; hizmet sunduğumuz banka ve lisanslı elektronik para / ödeme kuruluşlarına teknik destek sağlıyoruz."
+        "q": "MapaGlobal'da ne üzerinde çalışıyorsun?",
+        "a": "Banka ve lisanslı elektronik para / ödeme kuruluşlarını FAST, BKM, EFT ve SWIFT'e bağlayan ödeme entegrasyonu servisleri. Günlük işim; yeni gereksinimlere göre özellik geliştirmek, mesaj seviyesindeki entegrasyon sorunlarını incelemek ve servisleri kullanan kuruluşlara destek vermek."
       },
       "q2": {
-        "q": "Günün nasıl geçiyor?",
-        "a": "Genelde yeni gereksinimler geldiğinde mevcut servisleri geliştirmek/yamamak, entegrasyon sorunlarını debug etmek ve hizmet sunduğumuz kuruluşlara destek vermek — mesaj seviyesinde incelemeler, şema düzenlemeleri, performans çözümleri."
+        "q": "Hangi teknolojileri kullanıyorsun?",
+        "a": "İş yerinde Java, Spring Boot, MSSQL ve Oracle. Yan projelerde Node.js, .NET, Python ve Next.js."
       },
       "q3": {
-        "q": "Hangi stack'te en iyisin?",
-        "a": "İş yerinde Java / Spring Boot, MSSQL ve Oracle. Yan tarafta Node.js, .NET ve Python. SQL, entegrasyonlar ve mesaj kontratları en çok vakit geçirdiğim alanlar."
-      },
-      "q4": {
-        "q": "Ne kadar hızlı dönüyorsun?",
-        "a": "Hafta içi 24 saat içinde, genelde daha hızlı. Aciliyet varsa konuda belirt, öne alırım."
+        "q": "Ne kadar sürede dönüş yapıyorsun?",
+        "a": "Hafta içi genellikle bir gün içinde."
       }
     }
   },
   "Footer": {
-    "navigate": "gezin",
-    "connect": "bağlan",
-    "now": "şimdi",
-    "home": "anasayfa",
-    "desc": "MapaGlobal'da backend engineer. FAST, BKM, EFT ve SWIFT üzerine kurulu ödeme entegrasyonu servislerimizin bakımını yapıyor, hizmet sunduğumuz banka ve EPÖ kuruluşlarına teknik destek sağlıyor.",
-    "pill": "MapaGlobal'da backend engineer",
-    "copy": "tüm hakları saklıdır",
-    "source": "kaynak: ",
-    "projects": "projeler",
-    "contact": "iletişim",
-    "github": "github",
-    "linkedin": "linkedin",
-    "email": "e-posta",
-    "working": "çalışıyor",
-    "building": "geliştiriyor",
-    "location": "konum",
-    "homeCmd": "anasayfa.sh",
-    "projectsCmd": "projeler.sh",
-    "contactCmd": "iletisim.sh"
+    "desc": "İstanbul'da, ödeme altyapısı üzerine çalışan backend mühendisi.",
+    "pages": "Sayfalar",
+    "elsewhere": "Bağlantılar",
+    "home": "Ana sayfa",
+    "projects": "Projeler",
+    "contact": "İletişim",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "email": "E-posta",
+    "copy": "Tüm hakları saklıdır.",
+    "source": "GitHub'da kaynak kod"
+  },
+  "Terminal": {
+    "tag": "Etkileşimli",
+    "title": "Terminal mi tercih edersin?",
+    "sub": "Komutları görmek için help yaz: projeleri listele, birini aç, tema ya da dil değiştir."
   }
 }
